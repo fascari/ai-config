@@ -17,7 +17,7 @@ counterpart to `style-gate` (which checks micro style on changed files).
 - **After each production or test phase** — before handing off, to prove no
   drift was introduced (monolithic use case, handler-local interface,
   hand-written fakes, field-by-field asserts, Go factories under testdata/, gock).
-- **Before a cross-vendor review** — so the reviewer spends judgment on logic,
+- **Before an independent review** — so the reviewer spends judgment on logic,
   not mechanical shape the harness already guarantees.
 
 Run `style-gate` on changed files every phase (fast subset); run this full

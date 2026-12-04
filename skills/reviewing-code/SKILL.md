@@ -25,13 +25,13 @@ Also performs requirements traceability reviews when an issue tracker ticket key
 5. Read `{plan_root}/{slug}/implementation-plan.md` and `{plan_root}/{slug}/progress.md` for context.
 6. Review all changed files against the checklists below.
 7. If an issue tracker ticket key is provided, run the Requirements Traceability Review.
-8. Write results to `{plan_root}/{slug}/reviews/review-{model}.md`.
+8. Write results to `{plan_root}/{slug}/reviews/review.md`.
 9. **Extract Cognition Lessons**: if verdict is BLOCKED, extract lessons from blockers. See "Cognition Lessons Integration" below.
 10. If verdict is APPROVED and user confirms, update `## Status` in `progress.md` to `DONE`.
 
 ## Output
 
-Write to `{plan_root}/{slug}/reviews/review-{model}.md`.
+Write to `{plan_root}/{slug}/reviews/review.md`.
 
 ## Review Checklist
 
@@ -146,10 +146,10 @@ For each `Missing` or `Partial` item, raise a `BLOCKER` in the review file using
 
 ## Output Contract
 
-Write to `{plan_root}/{slug}/reviews/review-{model}.md`:
+Write to `{plan_root}/{slug}/reviews/review.md`:
 
 ```markdown
-# Review: {slug}, {model}, {date}
+# Review: {slug}, {date}
 
 ## Summary
 {N} blockers, {N} suggestions
@@ -199,10 +199,6 @@ re-deriving it here.
   one lesson per blocker, keyed on the rule or pattern violated.
 
 ---
-
-## Multi-Model Note
-
-Optional, high-risk work only: parallel reviewers on different models, each writing `reviews/review-{model}.md`, with the orchestrating thread synthesizing findings. The default is one fresh-context review in `reviews/review.md`.
 
 ## Status Transition
 

@@ -1,7 +1,6 @@
 ---
 description: Expert reviewer for architecture validation, security analysis, critical business logic review, and adversarial critique. Read-only: does not modify code.
 mode: subagent
-model: opencode-go/glm-5.2
 permission:
   edit: deny
   bash:

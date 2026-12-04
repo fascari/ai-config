@@ -61,7 +61,7 @@ Resuming: read `progress.md` first. `PROPOSED` means go to step 4; `IN_PROGRESS`
 
 The reviews this skill requires (the step 6 review, and the plan review for high-risk work) are not waived by a general preference for working without agents, recorded in a note, memory or earlier session. If such a preference exists, ask the user before skipping a required review, never skip it silently.
 
-In Claude Code: `Explore` or a fork for exploration (a fork reuses the prompt cache), `general-purpose` for the review. Keep the session model; ask for a cheaper model only on mechanical subagent work. Cross-vendor review is optional and only for high-risk work; a same-vendor reviewer in a fresh context, plus tests, is the default.
+In Claude Code: `Explore` or a fork for exploration (a fork reuses the prompt cache), `general-purpose` for the review. Keep the session model; use cost-efficient settings for mechanical subagent work when available. The review should use a fresh context; provider and model selection are left to the host.
 
 ## 5. Gates
 
