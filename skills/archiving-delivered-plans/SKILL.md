@@ -17,7 +17,7 @@ The vault is usually not a git repository, so a move or a link rewrite can't be 
 
 ## Steps
 
-1. **List the slugs** in every project's `plans/`, skipping `plans/archive/`.
+1. **List the slugs** of the current repo only (`$AI_MEMORY_HOME/{project}/plans/`, where `{project}` is the repo directory name), skipping `plans/archive/`. Don't scan other projects. If the repo needs plans from a sibling project that its work spans, such as a slug that points to another repo's plan, ask first.
 2. **Match each slug to its tracker items** by the ids or URLs in `brief.md`, `progress.md` and `next-session-prompt.md`. If none are written down, look for the slug in other notes, such as a structure file or a sibling slug, and mark the match "inferred".
 3. **Read each item** (read only, never write): whether it's completed, when, and its parent.
 4. **Decide per slug:**
