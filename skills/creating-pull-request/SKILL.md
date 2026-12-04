@@ -135,6 +135,16 @@ for b in $(git branch -r --format='%(refname:short)' | grep -E 'origin/(main|mas
 done
 ```
 
+### Step 1.5: A change split into layers is a stack
+
+When the work is a chain of PRs where each builds on the previous one, use GitHub Stacked PRs and not hand-targeted bases. Check that the extension exists with `gh stack --help`, and install it with `gh extension install github/gh-stack` if it doesn't.
+
+The flow is one branch per layer (`gh stack init`, then `gh stack add <branch>`), `gh stack submit` to push and open every PR with the base chain, `gh stack rebase` for a cascading rebase, and `gh stack sync --prune` after a merge. Merges go bottom-up, and the GitHub docs list merge commit, squash and rebase as supported.
+
+Before relying on it, confirm the repo has the feature, since the docs don't say it is enabled everywhere. If `gh stack submit` isn't accepted, fall back to one PR per branch with `--base <previous branch>`, and after a squash merge run `git rebase --onto <default branch> <merged branch>` on the next layer.
+
+Size each layer for review, about 20 to 30 files for the owner (Felipe, 2026-12-04), and don't split further than that. Where merge deploys, every layer must pass the repo gates on its own, because merge order is deploy order. Show the stack in the Step 5 plan (branches, base chain, titles) and wait for approval, because `gh stack submit` pushes and opens PRs. Where the owner does the pushes, give them the command and don't run it.
+
 ### Step 2: Analyze Commits and Changed Files
 
 ```bash
