@@ -36,7 +36,7 @@ Never post, approve, request changes, comment on the tracker, or modify the work
    - Mechanism confirmed but impact unknown (e.g. depends on capacity you can't see): a `question` that states what is confirmed.
    - Not confirmed: a `question`, never an `issue`.
    - Confirmed not to happen: drop it, and list it under "Left out" with the evidence.
-8. **Write the review** in the shape below to `$AI_MEMORY_HOME/{project}/reviews/pr-{n}-{YYYY-MM-DD}.md`, where `{project}` is the PR repo's directory name (the same rule as developing-changes). A re-review gets a new file, so earlier ones stay: if the dated name already exists, append `-2`, `-3`, and so on. Never overwrite an existing review. If `AI_MEMORY_HOME` is unset, stop and ask. Never write to `/tmp`. If earlier reviews of this PR exist there, read them after your own pass and note which of their findings still stand. Then show the review and its path.
+8. **Write the review** in the shape below to `$AI_MEMORY_HOME/{project}/plans/reviews/pr-{n}-{YYYY-MM-DD}.md`. `{project}` is the directory name of the repo the PR belongs to, taken from the GitHub repo, not from the workspace you are sitting in. A `printbear/re-store` PR goes to `$AI_MEMORY_HOME/re-store/plans/reviews/`. A `printbear/lego` PR goes to `$AI_MEMORY_HOME/lego/plans/reviews/` even when the session workspace is re-store. `plans/` is `{plan_root}` from developing-changes, so that repo's `.plans` symlink shows the file. Refresh that symlink in the PR repo's checkout the same way developing-changes does when it is missing. A re-review gets a new file, so earlier ones stay: if the dated name already exists, append `-2`, `-3`, and so on. Never overwrite an existing review. If `AI_MEMORY_HOME` is unset, stop and ask. Never write to `/tmp`. If earlier reviews of this PR exist under `plans/reviews/` or the older `{project}/reviews/`, read them after your own pass and note which of their findings still stand. Then show the review and its path.
 
 ## Output contract
 
@@ -99,3 +99,5 @@ Labels follow [Conventional Comments](https://conventionalcomments.org/): `issue
 | "Probably a bug" stated as an issue | Verify, or downgrade to `question` |
 | A reproduced 500 filed as a nit | Reproduced failures are at least a `suggestion` |
 | Citing a convention from memory | Name the file that states it |
+| Writing the review to `{project}/reviews`, beside `plans/` | `.plans` only shows `{plan_root}`. Write to `{plan_root}/reviews/` |
+| Using the workspace repo when the PR is in another repo | The folder is the PR's repo. A lego PR reviewed from a re-store session still goes to `lego/plans/reviews/` |
