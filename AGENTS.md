@@ -2,10 +2,6 @@
 
 Shared AI coding rules, workflow skills, and provider configurations for AI-assisted development.
 
-## Session Bootstrap
-
-On the first message of every new session, load the **recall** skill (`skills/recall/SKILL.md`) before responding. Skip if the user invokes `recall` or `resuming-context` manually.
-
 ## Rules
 
 Before editing code, read the relevant files from `rules/`:
