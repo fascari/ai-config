@@ -68,6 +68,8 @@ cp ~/.ai-config/providers/opencode/opencode.jsonc /path/to/project/.opencode/ope
 
 Opencode agents are installed globally in `~/.config/opencode/agents/` via `install-global-skills.sh --provider opencode` and discovered automatically. No per-project duplication needed.
 
+The Opencode template also registers the GoLand MCP server for IDE inspections. Setup and verification are in `providers/opencode/docs/goland-mcp.md`.
+
 ### Global rules for Claude Code
 
 Claude Code auto-loads `~/.claude/CLAUDE.md` in every project on the machine.

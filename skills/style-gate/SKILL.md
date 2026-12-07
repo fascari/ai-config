@@ -92,6 +92,13 @@ Also grep the diff for function or closure bodies collapsed onto one line and fo
 
 When an IDE exposes inspections over MCP (GoLand: `lint_files` or `get_file_problems`), run them on the changed and new files and fix every warning, since the IDE flags what the CLI linters miss (unused results, redundant literals, shadowed names, unclosed resources in tests). Pass criteria: no items. If no IDE is reachable, say so instead of reporting PASS.
 
+How to run it:
+
+- OpenCode: call `tools.goland.lint_files({ projectPath, files, timeout })` from Code Mode. `projectPath` is the repo root, and the project must be open in GoLand. Setup is in `providers/opencode/docs/goland-mcp.md`.
+- A host that does not load the server (for example a managed MCP allowlist in Claude Code): call it over JSON-RPC with curl. Send `initialize`, keep the `Mcp-Session-Id` response header, send `notifications/initialized`, then `tools/call`.
+- Batch about 15 files per call and drop deleted files. Start a fresh session when the server answers 404.
+- An empty result proves nothing by itself. Lint a probe file with a known warning first (an unused function), confirm the IDE reports it, then delete the probe with `rm`.
+
 ### 5. Tests (testing phase only)
 
 Run scoped tests:

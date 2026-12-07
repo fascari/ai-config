@@ -2,5 +2,21 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
     "AGENTS.md"
+  ],
+  "mcp": {
+    "servers": {
+      "goland": {
+        "type": "remote",
+        "url": "http://127.0.0.1:64422/stream",
+        "oauth": false,
+        "protocol": "legacy"
+      }
+    }
+  },
+  "permissions": [
+    { "action": "goland_*", "resource": "*", "effect": "deny" },
+    { "action": "goland_lint_files", "resource": "*", "effect": "allow" },
+    { "action": "goland_get_file_problems", "resource": "*", "effect": "allow" },
+    { "action": "goland_build_project", "resource": "*", "effect": "allow" }
   ]
 }
