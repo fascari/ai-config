@@ -1,7 +1,6 @@
 ---
 description: General-purpose agent for complex, multi-step tasks requiring deep reasoning. Use for unfamiliar codebases, large refactors, multi-domain changes, architecture analysis, and system design.
 mode: subagent
-model: opencode-go/kimi-k2.7-code
 hidden: true
 permission:
   edit: allow

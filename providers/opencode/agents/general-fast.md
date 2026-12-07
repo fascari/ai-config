@@ -1,7 +1,6 @@
 ---
 description: Fast general-purpose agent for mechanical, rule-based tasks. Use for text transformation, sanitization, formatting, summaries, commit messages, and PR body generation.
 mode: subagent
-model: opencode-go/deepseek-v4-flash
 hidden: true
 permission:
   edit: allow

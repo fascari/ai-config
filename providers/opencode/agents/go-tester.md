@@ -1,7 +1,6 @@
 ---
 description: Optional worker for Go tests and fixtures when developing-changes explicitly delegates an oversized phase or the user requests delegation. Write and update ordinary tests in the main session. This worker does not edit production code.
 mode: subagent
-model: opencode-go/deepseek-v4-pro
 permission:
   edit: allow
   bash:

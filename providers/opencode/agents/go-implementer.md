@@ -1,7 +1,6 @@
 ---
 description: Optional worker for Go production code when developing-changes explicitly delegates an oversized phase or the user requests delegation. Implement ordinary changes in the main session. This worker does not edit test files.
 mode: subagent
-model: opencode-go/deepseek-v4-pro
 permission:
   edit: allow
   bash:
